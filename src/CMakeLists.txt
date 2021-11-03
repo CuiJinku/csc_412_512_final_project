@@ -27,7 +27,7 @@ endif (UNIX)
 
 add_library(integer_overflow SHARED
   core.cpp
-  profiling.cpp
+  profiler.cpp
   )
 
 configure_DynamoRIO_client(integer_overflow)

@@ -27,6 +27,7 @@ typedef struct _operand {
     union {
         /* data */
         uint64_t valueUint;
+        int64_t valueInt64;
         int32_t valueInt32;
         int16_t valueInt16;
         int8_t valueInt8;

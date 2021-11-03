@@ -4,8 +4,8 @@
  *  See LICENSE file for more information.
  */
 
-#ifndef _PROFILING_H_
-#define _PROFILING_H_
+#ifndef _PROFILER_H_
+#define _PROFILER_H_
 
 #include "drcctlib.h"
 #include "instruction.h"
@@ -14,11 +14,11 @@
 namespace runtime_profiling {
 
 void
-after_ins_exec_callback(Instruction *instr, context_handle_t contxt, uint64_t flagsValue,
+OnAfterInsExec(Instruction *instr, context_handle_t contxt, uint64_t flagsValue,
                         CtxtContainer *ctxtContainer);
 
 void
-before_app_exit(CtxtContainer *ctxtContainer);
+OnBeforeAppExit(CtxtContainer *ctxtContainer);
 
 }
-#endif //_PROFILING_H_
+#endif //_PROFILER_H_

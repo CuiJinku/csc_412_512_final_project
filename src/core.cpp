@@ -14,7 +14,7 @@
 #include "hashtable.h"
 #include "instruction.h"
 #include "memory_cache.h"
-#include "profiling.h"
+#include "profiler.h"
 #include "ctxt_container.h"
 
 #define DRCCTLIB_PRINTF(_FORMAT, _ARGS...) \
@@ -75,6 +75,26 @@ static void *instr_shadow_lock;
 static void *instr_shadow_cache_lock;
 static CtxtContainer *global_ctxt_container;
 static void *ctxt_container_lock;
+
+
+#define MAX_NUM_MODULES 0x1000
+typedef struct _module_array_t {
+    app_pc base;
+    app_pc end;
+} module_array_t;
+/* the last slot is where all non-module address go */
+static module_array_t global_mod_array[MAX_NUM_MODULES];
+static int global_loaded_module_num = 0;
+
+static bool
+ModuleFilter(uint64_t pc) {
+    for (int i = 0; i < global_loaded_module_num; i ++) {
+        if (pc <= (uint64_t)(ptr_int_t)global_mod_array[i].end && pc >= (uint64_t)(ptr_int_t)global_mod_array[i].base) {
+            return false;
+        }
+    }
+    return true;
+}
 
 static inline void
 instr_shadow_create(instr_shadow_t *instr_shadow, int32_t index)
@@ -289,7 +309,9 @@ InsertCleancall(instr_shadow_t* instr_shadow, int32_t mem_ref_num, int32_t slot)
         }
     }
     context_handle_t cur_ctxt_hndl = drcctlib_get_context_handle(drcontext, slot);
-    after_ins_exec_callback(pt->pre_instr, cur_ctxt_hndl, (uint64_t)mcontext.xflags, pt->ctxt_container);
+    if (ModuleFilter(pt->pre_instr->ip)) {
+        OnAfterInsExec(pt->pre_instr, cur_ctxt_hndl, (uint64_t)mcontext.xflags, pt->ctxt_container);
+    }
 
     pt->cur_instr->ip = (uint64_t)(ptr_int_t)(instr_shadow->ip);
     pt->cur_instr->setOperatorType((OperatorType)instr_shadow->opcode);
@@ -555,6 +577,21 @@ ClientThreadEnd(void *drcontext)
 }
 
 static void
+ModuleLoadEvent(void *drcontext, const module_data_t *info, bool loaded)
+{
+    DRCCTLIB_PRINTF("%s %p %p", dr_module_preferred_name(info), info->start, info->end);
+    if (strstr(dr_module_preferred_name(info), "integer_overflow.so") != NULL ||
+        strstr(dr_module_preferred_name(info), "ld-linux-x86-64.so") != NULL ||
+        strstr(dr_module_preferred_name(info), "dynamorio.so") != NULL ||
+        strstr(dr_module_preferred_name(info), "vdso.so") != NULL ||
+        strstr(dr_module_preferred_name(info), "libc.so") != NULL) {
+        global_mod_array[global_loaded_module_num].base = info->start;
+        global_mod_array[global_loaded_module_num].end = info->end;
+        global_loaded_module_num++;
+    }
+}
+
+static void
 ClientInit(int argc, const char *argv[])
 {
     if (!drmgr_init()) {
@@ -572,7 +609,7 @@ ClientInit(int argc, const char *argv[])
     }
     drmgr_register_thread_init_event(ClientThreadStart);
     drmgr_register_thread_exit_event(ClientThreadEnd);
-
+    drmgr_register_module_load_event(ModuleLoadEvent);
 
 
     tls_idx = drmgr_register_tls_field();
@@ -599,7 +636,7 @@ ClientInit(int argc, const char *argv[])
 static void
 ClientExit(void)
 {
-    before_app_exit(global_ctxt_container);
+    OnBeforeAppExit(global_ctxt_container);
     drcctlib_exit();
     dr_mutex_destroy(instr_shadow_lock);
     dr_mutex_destroy(instr_shadow_cache_lock);
@@ -615,6 +652,7 @@ ClientExit(void)
 
     if (!drmgr_unregister_thread_init_event(ClientThreadStart) ||
         !drmgr_unregister_thread_exit_event(ClientThreadEnd) ||
+        !drmgr_unregister_module_load_event(ModuleLoadEvent) ||
         !drmgr_unregister_tls_field(tls_idx)) {
         DRCCTLIB_PRINTF("ERROR: integer_overflow_core "
                         "failed to unregister in ClientExit");
