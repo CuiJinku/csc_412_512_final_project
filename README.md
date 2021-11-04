@@ -18,6 +18,8 @@ $ ./build.sh
 
 ## Build Client Tool
 
+You need to finish the function of [bool IntegerOverflow(Instruction *instr, uint64_t flagsValue)](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/src/profiler.cpp#L40-L44) in [src/profiler.cpp](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/src/profiler.cpp). The function has two arguments: instr is a pointer of current instruction, and flagsValue is the value of flags register after the instruction is executed.
+
 You need to finish the function of ```bool IntegerOverflow(Instruction *instr, uint64_t flagsValue)``` in [src/profiler.cpp](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/src/profiler.cpp). The function has two arguments in this function, instr is a pointer of current instruction, and flagsValue is the value of flags register after the instruction is executed. 
 
 To work on this framework, you must understand its implementation. We provide some introduction below to help you.
@@ -114,7 +116,7 @@ The process will generate two profiles, one is a text file, and one is a .drcctp
 
 We provide a test application. When you run the tool, it will build the application and profile it. The application's source code is in [test_apps/src/test1.c](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c). And it has 16 lines that will cause integer overflow. Your output needs to contain all of them.
 
-### Issue Line
+### Issue Lines
 
 #### 8 bit
 - [z = sig_shift_8(1, 7);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L42)
