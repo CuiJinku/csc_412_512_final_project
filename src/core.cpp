@@ -272,6 +272,7 @@ typedef struct _per_thread_t {
     mem_ref_t *pre_buf_list;
     mem_ref_t *cur_buf_list;
     void *cur_buf;
+    context_handle_t pre_ctxt_hndl;
     int pre_mem_ref_num;
     Instruction* pre_instr;
     Instruction* cur_instr;
@@ -308,10 +309,11 @@ InsertCleancall(instr_shadow_t* instr_shadow, int32_t mem_ref_num, int32_t slot)
             pt->pre_instr->setDstOperand(index, opnd);
         }
     }
-    context_handle_t cur_ctxt_hndl = drcctlib_get_context_handle(drcontext, slot);
+    
     if (ModuleFilter(pt->pre_instr->ip)) {
-        OnAfterInsExec(pt->pre_instr, cur_ctxt_hndl, (uint64_t)mcontext.xflags, pt->ctxt_container);
+        OnAfterInsExec(pt->pre_instr, pt->pre_ctxt_hndl, (uint64_t)mcontext.xflags, pt->ctxt_container);
     }
+    pt->pre_ctxt_hndl = drcctlib_get_context_handle(drcontext, slot);
 
     pt->cur_instr->ip = (uint64_t)(ptr_int_t)(instr_shadow->ip);
     pt->cur_instr->setOperatorType((OperatorType)instr_shadow->opcode);
@@ -556,6 +558,7 @@ ClientThreadStart(void *drcontext)
     pt->pre_instr->setOperatorType(OperatorType::kOPINVALID);
     pt->pre_mem_ref_num = 0;
     pt->ctxt_container = new CtxtContainer();
+    pt->pre_ctxt_hndl = 0;
 }
 
 static void
