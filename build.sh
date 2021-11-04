@@ -7,6 +7,8 @@
 # **********************************************************
 
 CUR_DIR=$(cd "$(dirname "$0")";pwd)
+rm -rf $CUR_DIR/DrCCTProf/src/clients/*
+mkdir $CUR_DIR/logs
 
 $CUR_DIR/scripts/env_init.sh
 
