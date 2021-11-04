@@ -20,8 +20,6 @@ $ ./build.sh
 
 You need to finish the function of [bool IntegerOverflow(Instruction *instr, uint64_t flagsValue)](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/src/profiler.cpp#L40-L44) in [src/profiler.cpp](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/src/profiler.cpp). The function has two arguments: instr is a pointer of current instruction, and flagsValue is the value of flags register after the instruction is executed.
 
-You need to finish the function of ```bool IntegerOverflow(Instruction *instr, uint64_t flagsValue)``` in [src/profiler.cpp](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/src/profiler.cpp). The function has two arguments in this function, instr is a pointer of current instruction, and flagsValue is the value of flags register after the instruction is executed. 
-
 To work on this framework, you must understand its implementation. We provide some introduction below to help you.
 
 In application, every instrucntion can be represented as below:
