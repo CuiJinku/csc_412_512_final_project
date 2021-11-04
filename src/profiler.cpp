@@ -9,6 +9,12 @@
 using namespace std;
 using namespace DrCCTProf;
 
+/*
+    Tips: different integer types have distinct boundaries
+    INT64_MAX, INT32_MAX, INT16_MAX, INT8_MAX
+    INT64_MIN, INT32_MIN, INT16_MIN, INT8_MIN
+*/
+
 namespace runtime_profiling {
 
 static inline int64_t
@@ -30,16 +36,25 @@ GetOpndIntValue(Operand opnd)
     return value;
 }
 
+// implement your algorithm in this function
+static inline bool
+IntegerOverflow(Instruction *instr, uint64_t flagsValue)
+{
+    return true;
+}
+
 void
 OnAfterInsExec(Instruction *instr, context_handle_t contxt, uint64_t flagsValue,
                         CtxtContainer *ctxtContainer)
 {
-    // add: Destination = Destination + Source
-    if (instr->getOperatorType() == OperatorType::kOPsub) {
+    if (IntegerOverflow(instr, flagsValue)) {
+        ctxtContainer->addCtxt(contxt);
+    }
+    // add: Destination = Source0 + Source1
+    if (instr->getOperatorType() == OperatorType::kOPadd) {
         Operand srcOpnd0 = instr->getSrcOperand(0);
         Operand srcOpnd1 = instr->getSrcOperand(1);
         Operand dstOpnd = instr->getDstOperand(0);
-        ctxtContainer->addCtxt(contxt);
         std::bitset<64> bitFlagsValue(flagsValue);
 
         cout << "ip(" << hex << instr->ip << "):"
@@ -47,13 +62,12 @@ OnAfterInsExec(Instruction *instr, context_handle_t contxt, uint64_t flagsValue,
              << GetOpndIntValue(srcOpnd1) << " -> " << GetOpndIntValue(dstOpnd) << " "
              << bitFlagsValue << endl;
     }
-
-    // sub: Destination = Destination - Source
+    // sub: Destination = Source0 - Source1
     if (instr->getOperatorType() == OperatorType::kOPsub) {
         Operand srcOpnd0 = instr->getSrcOperand(0);
         Operand srcOpnd1 = instr->getSrcOperand(1);
         Operand dstOpnd = instr->getDstOperand(0);
-        ctxtContainer->addCtxt(contxt);
+        
         std::bitset<64> bitFlagsValue(flagsValue);
 
         cout << "ip(" << hex << instr->ip << "):"
@@ -61,13 +75,11 @@ OnAfterInsExec(Instruction *instr, context_handle_t contxt, uint64_t flagsValue,
              << GetOpndIntValue(srcOpnd1) << " -> " << GetOpndIntValue(dstOpnd) << " "
              << bitFlagsValue << endl;
     }
-
-    // shl: Destination = Destination << Source
+    // shl: Destination = Source0 << Source1
     if (instr->getOperatorType() == OperatorType::kOPshl) {
         Operand srcOpnd0 = instr->getSrcOperand(0);
         Operand srcOpnd1 = instr->getSrcOperand(1);
         Operand dstOpnd = instr->getDstOperand(0);
-        ctxtContainer->addCtxt(contxt);
         std::bitset<64> bitFlagsValue(flagsValue);
 
         cout << "ip(" << hex << instr->ip << "):"
