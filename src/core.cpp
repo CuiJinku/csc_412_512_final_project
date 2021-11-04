@@ -265,7 +265,7 @@ get_mem_value(uint8_t size, void* addr) {
 typedef struct _mem_ref_t {
     app_pc addr;
     uint32_t size;
-    uint32_t tag;// 16bit(src/dis)16bit(index)
+    uint32_t tag;// 16bit(src/dst)16bit(index)
 } mem_ref_t;
 
 typedef struct _per_thread_t {
@@ -292,20 +292,20 @@ InsertCleancall(instr_shadow_t* instr_shadow, int32_t mem_ref_num, int32_t slot)
         DR_MC_ALL,
     };
     dr_get_mcontext(drcontext, &mcontext);
-    for(size_t i = 0; i < pt->pre_instr->getDisOperandListSize(); i++) {
-        Operand opnd = pt->pre_instr->getDisOperand((int)i);
+    for(size_t i = 0; i < pt->pre_instr->getDstOperandListSize(); i++) {
+        Operand opnd = pt->pre_instr->getDstOperand((int)i);
         if (opnd.type == OperandType::kRegister) {
             opnd.value.valueUint = get_reg_value(&mcontext, opnd.options.regType, opnd.size);
-            pt->pre_instr->setDisOperand((int)i, opnd);
+            pt->pre_instr->setDstOperand((int)i, opnd);
         }
     }
     for (int i = 0; i < pt->pre_mem_ref_num; i++) {
         if (pt->pre_buf_list[i].tag > (1 << 16)) {
             int index =  pt->pre_buf_list[i].tag - (1 << 16);
-            Operand opnd = pt->pre_instr->getDisOperand(index);
+            Operand opnd = pt->pre_instr->getDstOperand(index);
             opnd.options.addr = pt->pre_buf_list[i].addr;
             opnd.value.valueUint = get_mem_value(pt->pre_buf_list[i].size, pt->pre_buf_list[i].addr);
-            pt->pre_instr->setDisOperand(index, opnd);
+            pt->pre_instr->setDstOperand(index, opnd);
         }
     }
     context_handle_t cur_ctxt_hndl = drcctlib_get_context_handle(drcontext, slot);
@@ -323,7 +323,7 @@ InsertCleancall(instr_shadow_t* instr_shadow, int32_t mem_ref_num, int32_t slot)
         pt->cur_instr->addSrcOperand(opnd);
     }
     for(int i = 0; i < instr_shadow->num_dsts; i++) {
-        pt->cur_instr->addDisOperand(instr_shadow->dsts[i]);
+        pt->cur_instr->addDstOperand(instr_shadow->dsts[i]);
     }
     for (int i = 0; i < mem_ref_num; i++) {
         pt->pre_buf_list[i] = pt->cur_buf_list[i];

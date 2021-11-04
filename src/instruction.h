@@ -24,9 +24,9 @@ public:
     }
 
     void
-    addDisOperand(Operand operand)
+    addDstOperand(Operand operand)
     {
-        disOpndList_.push_back(operand);
+        dstOpndList_.push_back(operand);
     }
 
     void
@@ -54,20 +54,20 @@ public:
     }
 
     size_t
-    getDisOperandListSize()
+    getDstOperandListSize()
     {
-        return disOpndList_.size();
+        return dstOpndList_.size();
     }
 
     std::vector<Operand>
-    getDisOperandList()
+    getDstOperandList()
     {
-        return disOpndList_;
+        return dstOpndList_;
     }
 
     void clearOperands() {
         srcOpndList_.clear();
-        disOpndList_.clear();
+        dstOpndList_.clear();
     }
 
     void
@@ -91,15 +91,15 @@ public:
     }
 
     void
-    setDisOperand(int index, Operand opnd)
+    setDstOperand(int index, Operand opnd)
     {
-        disOpndList_[index] = opnd;
+        dstOpndList_[index] = opnd;
     }
 
     Operand
-    getDisOperand(int index)
+    getDstOperand(int index)
     {
-        if ((size_t)index >= disOpndList_.size() || index < 0) {
+        if ((size_t)index >= dstOpndList_.size() || index < 0) {
             Operand temp;
             temp.type = OperandType::kNullOpnd;
             temp.value.valueUint = 0;
@@ -107,13 +107,13 @@ public:
             temp.options.addr = NULL;
             return temp;
         }
-        return disOpndList_[index];
+        return dstOpndList_[index];
     }
 
 private:
     OperatorType opType_;
     std::vector<Operand> srcOpndList_;
-    std::vector<Operand> disOpndList_;
+    std::vector<Operand> dstOpndList_;
 };
 }
 

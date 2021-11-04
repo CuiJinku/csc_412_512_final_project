@@ -38,13 +38,13 @@ OnAfterInsExec(Instruction *instr, context_handle_t contxt, uint64_t flagsValue,
     if (instr->getOperatorType() == OperatorType::kOPsub) {
         Operand srcOpnd0 = instr->getSrcOperand(0);
         Operand srcOpnd1 = instr->getSrcOperand(1);
-        Operand disOpnd = instr->getDisOperand(0);
+        Operand dstOpnd = instr->getDstOperand(0);
         ctxtContainer->addCtxt(contxt);
         std::bitset<64> bitFlagsValue(flagsValue);
 
         cout << "ip(" << hex << instr->ip << "):"
              << "add " << dec << GetOpndIntValue(srcOpnd0) << " "
-             << GetOpndIntValue(srcOpnd1) << " -> " << GetOpndIntValue(disOpnd) << " "
+             << GetOpndIntValue(srcOpnd1) << " -> " << GetOpndIntValue(dstOpnd) << " "
              << bitFlagsValue << endl;
     }
 
@@ -52,13 +52,13 @@ OnAfterInsExec(Instruction *instr, context_handle_t contxt, uint64_t flagsValue,
     if (instr->getOperatorType() == OperatorType::kOPsub) {
         Operand srcOpnd0 = instr->getSrcOperand(0);
         Operand srcOpnd1 = instr->getSrcOperand(1);
-        Operand disOpnd = instr->getDisOperand(0);
+        Operand dstOpnd = instr->getDstOperand(0);
         ctxtContainer->addCtxt(contxt);
         std::bitset<64> bitFlagsValue(flagsValue);
 
         cout << "ip(" << hex << instr->ip << "):"
              << "sub " << dec << GetOpndIntValue(srcOpnd0) << " "
-             << GetOpndIntValue(srcOpnd1) << " -> " << GetOpndIntValue(disOpnd) << " "
+             << GetOpndIntValue(srcOpnd1) << " -> " << GetOpndIntValue(dstOpnd) << " "
              << bitFlagsValue << endl;
     }
 
@@ -66,13 +66,13 @@ OnAfterInsExec(Instruction *instr, context_handle_t contxt, uint64_t flagsValue,
     if (instr->getOperatorType() == OperatorType::kOPshl) {
         Operand srcOpnd0 = instr->getSrcOperand(0);
         Operand srcOpnd1 = instr->getSrcOperand(1);
-        Operand disOpnd = instr->getDisOperand(0);
+        Operand dstOpnd = instr->getDstOperand(0);
         ctxtContainer->addCtxt(contxt);
         std::bitset<64> bitFlagsValue(flagsValue);
 
         cout << "ip(" << hex << instr->ip << "):"
              << "shl " << dec << GetOpndIntValue(srcOpnd0) << " "
-             << GetOpndIntValue(srcOpnd1) << " -> " << GetOpndIntValue(disOpnd) << " "
+             << GetOpndIntValue(srcOpnd1) << " -> " << GetOpndIntValue(dstOpnd) << " "
              << bitFlagsValue << endl;
     }
 }
