@@ -40,7 +40,7 @@ GetOpndIntValue(Operand opnd)
 static inline bool
 IntegerOverflow(Instruction *instr, uint64_t flagsValue)
 {
-    return true;
+    return false;
 }
 
 void
