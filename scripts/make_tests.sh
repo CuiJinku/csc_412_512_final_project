@@ -53,12 +53,8 @@ if [ ! -d $LOG_PATH ]; then
     mkdir $LOG_PATH
 fi
 
-echo -e "\033[32mStart ext-client test...\033[0m"
+echo -e "\033[32mStart run test...\033[0m"
 set +euo pipefail
-cd $LOG_PATH
+cd $CUR_DIR/../
 
 $DRRUN $DEBUG_FLAG $ARM_SPECIAL_FLAG -t integer_overflow -- $TEST_APP1_FULL_PATH
-
-echo -e "\033[32m*************************************************\033[0m"
-echo -e "\033[32m************* ALL EXT-CLIENT TEST Finished ****************\033[0m"
-echo -e "\033[32m*************************************************\033[0m"

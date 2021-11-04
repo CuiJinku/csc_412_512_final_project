@@ -15,4 +15,3 @@ $CUR_DIR/DrCCTProf/scripts/build_tool/env_init.sh
 $CUR_DIR/DrCCTProf/scripts/build_tool/make.sh
 cp $CUR_DIR/DrCCTProf/logs/cmake* $CUR_DIR/logs/cmake.log
 cp $CUR_DIR/DrCCTProf/logs/make* $CUR_DIR/logs/make.log
-$CUR_DIR/scripts/make_tests.sh

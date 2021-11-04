@@ -91,6 +91,17 @@ OnBeforeAppExit(CtxtContainer *ctxtContainer)
     }
     profile->serialize_to_file("integer-overflow-profile.drcctprof");
     delete profile;
+
+    file_t profileTxt = dr_open_file("integer-overflow-profile.txt", DR_FILE_WRITE_OVERWRITE | DR_FILE_ALLOW_LARGE);
+    DR_ASSERT(profileTxt != INVALID_FILE);
+    for (size_t i = 0; i < list.size(); i++) {
+        dr_fprintf(profileTxt, "INTEGER OVERFLOW\n");
+        drcctlib_print_backtrace_first_item(profileTxt, list[i], true, false);
+        dr_fprintf(profileTxt, "=>BACKTRACE\n");
+        drcctlib_print_backtrace(profileTxt, list[i], false, true, -1);
+        dr_fprintf(profileTxt, "\n\n");
+    }
+    dr_close_file(profileTxt);
 }
 
 }
