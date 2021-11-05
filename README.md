@@ -97,7 +97,7 @@ void OnBeforeAppExit(CtxtContainer *ctxtContainer)
 
 The following figure shows the execution logic of the above two functions.
 
-<div align=center><img src="graph.png" width = 25% height = 25% /> </div>
+<div align=center><img src="graph.png" width = 35% height = 35% /> </div>
 
 
 ## Run
