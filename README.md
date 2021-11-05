@@ -134,9 +134,10 @@ Your submission need contains 4 files:
 
 - **integer-overflow-profile.drcctprof**
 
-- **screenshot** of flamegraph view by open integer-overflow-profile.drcctprof through [Viewer extension](https://marketplace.visualstudio.com/items?itemName=Xuhpclab.drcctprof-vscode-extension).
+- **screenshot** of flamegraph view by open integer-overflow-profile.drcctprof through [Viewer extension](https://marketplace.visualstudio.com/items?itemName=Xuhpclab.drcctprof-vscode-extension). This is for extra credit.
 
 ### *Expected screenshot result*
+Not that the following screenshot is just part of the entire flame graph view. You need to submit the entire flame graph as the screenshot to obtain the extra credit.
 > <div align=center><img src="screenshot.png"/> </div>
 
 
