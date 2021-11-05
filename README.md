@@ -97,7 +97,7 @@ void OnBeforeAppExit(CtxtContainer *ctxtContainer)
 
 The following figure shows the execution logic of the above two functions.
 
-![image](graph.png)
+<div align=center><img src="graph.png" width = 25% height = 25% /> </div>
 
 
 ## Run
@@ -116,42 +116,28 @@ We provide a test application. When you run the tool, it will build the applicat
 
 ### Issue Lines
 
-#### 8 bit
-- [z = sig_shift_8(1, 7);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L42)
+| 8 bit                                                                                                                             | 16 bit                                                                                                                              | 32 bit                                                                                                                               | 64 bit                                                                                                                               |
+|-----------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
+| [z = sig_shift_8(1, 7);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L42)           | [z = sig_shift_16(1, 15);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L87)           | [z = sig_shift_32(1, 31);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L117)           | [z = sig_shift_64(1, 63);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L144)           |
+| [int8_t t1 = sig_add_8(x, y);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L45)     | [int16_t t1 = sig_add_16(x, y);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L91)     | [int32_t t1 = sig_add_32(x, y);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L120)     | [int64_t t1 = sig_add_64(x, y);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L148)     |
+| [int8_t t2 = sig_add_8(-x, -y-1);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L46) | [int16_t t2 = sig_add_16(-x, -y-1);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L92) | [int64_t t2 = sig_add_64(-x, -y-1);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L149) | [int64_t t2 = sig_add_64(-x, -y-1);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L149) |
+| [int8_t t3 = sig_sub_8(m, n);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L47)     | [int16_t t3 = sig_sub_16(m, n);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L93)     | [int32_t t3 = sig_sub_32(m, n);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L122)     | [int64_t t3 = sig_sub_64(m, n);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L150)     |
 
-- [int8_t t1 = sig_add_8(x, y);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L45)
 
-- [int8_t t2 = sig_add_8(-x, -y-1);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L46)
+## Submission Requirement
 
-- [int8_t t3 = sig_sub_8(m, n);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L47)
+Your submission need contains 4 files:
 
-#### 16 bit
-- [z = sig_shift_16(1, 15);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L87)
+- the modified **profiler.cpp**
 
-- [int16_t t1 = sig_add_16(x, y);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L91)
+- **integer-overflow-profile.txt**
 
-- [int16_t t2 = sig_add_16(-x, -y-1);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L92)
+- **integer-overflow-profile.drcctprof**
 
-- [int16_t t3 = sig_sub_16(m, n);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L93)
+- **screenshot** of flamegraph view by open integer-overflow-profile.drcctprof through [Viewer extension](https://marketplace.visualstudio.com/items?itemName=Xuhpclab.drcctprof-vscode-extension)
 
-#### 32 bit
-- [z = sig_shift_32(1, 31);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L117)
-
-- [int32_t t1 = sig_add_32(x, y);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L120)
-
-- [int32_t t2 = sig_add_32(-x, -y-1);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L121)
-
-- [int32_t t3 = sig_sub_32(m, n);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L122)
-
-#### 64 bit
-- [z = sig_shift_64(1, 63);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L144)
-
-- [int64_t t1 = sig_add_64(x, y);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L148)
-
-- [int64_t t2 = sig_add_64(-x, -y-1);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L149)
-
-- [int64_t t3 = sig_sub_64(m, n);](https://github.ncsu.edu/qzhao24/csc_412_512_final_project/blob/main/test_apps/src/test1.c#L150)
-
+### *Expect screenshot result*
+> <div align=center><img src="screenshot.png"/> </div>
 
 
 
