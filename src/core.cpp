@@ -523,7 +523,7 @@ InstrumentInsCallback(void *drcontext, instr_instrument_msg_t *instrument_msg)
     }
     for (int i = 0; i < instr_num_dsts(instr); i++) {
         if (opnd_is_memory_reference(instr_get_dst(instr, i))) {
-            uint32_t tag = (1 << 16) + instr_num_srcs(instr) - 1 - i;
+            uint32_t tag = (1 << 16) + instr_num_dsts(instr) - 1 - i;
             mem_ref_num++;
             InstrumentMem(drcontext, bb, instr, instr_get_dst(instr, i), tag);
         }
